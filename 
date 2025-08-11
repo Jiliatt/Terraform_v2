@@ -1,0 +1,1142 @@
+[33mcommit bbfa685dbaca3f524604c0599fd1aa5e305d01e5[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmaster[m[33m)[m
+Author: Jiliatt <richcompanyv@gmail.com>
+Date:   Mon Aug 11 09:06:36 2025 +0000
+
+    yc-key
+
+[1mdiff --git a/.terraform.lock.hcl b/.terraform.lock.hcl[m
+[1mnew file mode 100644[m
+[1mindex 0000000..4a252e5[m
+[1m--- /dev/null[m
+[1m+++ b/.terraform.lock.hcl[m
+[36m@@ -0,0 +1,10 @@[m
+[32m+[m[32m# This file is maintained automatically by "terraform init".[m
+[32m+[m[32m# Manual edits may be lost in future updates.[m
+[32m+[m
+[32m+[m[32mprovider "registry.terraform.io/yandex-cloud/yandex" {[m
+[32m+[m[32m  version     = "0.148.0"[m
+[32m+[m[32m  constraints = "0.148.0"[m
+[32m+[m[32m  hashes = [[m
+[32m+[m[32m    "h1:sih4+ex4J/T0hiVzE+TB0mJUUr2NAb7C9f+Ya5J+qec=",[m
+[32m+[m[32m  ][m
+[32m+[m[32m}[m
+[1mdiff --git a/.terraform/providers/registry.terraform.io/yandex-cloud/yandex/0.148.0/linux_amd64/CHANGELOG.md b/.terraform/providers/registry.terraform.io/yandex-cloud/yandex/0.148.0/linux_amd64/CHANGELOG.md[m
+[1mnew file mode 100644[m
+[1mindex 0000000..4018cab[m
+[1m--- /dev/null[m
+[1m+++ b/.terraform/providers/registry.terraform.io/yandex-cloud/yandex/0.148.0/linux_amd64/CHANGELOG.md[m
+[36m@@ -0,0 +1,2185 @@[m
+[32m+[m[32m## 0.148.0 (August 4, 2025)[m
+[32m+[m
+[32m+[m[32mFEATURES:[m
+[32m+[m[32m* sharded_postgresql: add user resource[m
+[32m+[m[32m* sharded_postgresql: add cluster resource[m
+[32m+[m[32m* sharded_postgresql: add database resource[m
+[32m+[m
+[32m+[m[32mBUG FIXES:[m
+[32m+[m[32m* ydb_database_serverless: fix updating with sleep_after[m
+[32m+[m[32m* postgresql: avoid "changes detected" when user is database owner and also has permissions in tf declaration to the same database[m
+[32m+[m[32m* yandex_vpc_security_group_rule: properly handle extenal resource deletions[m
+[32m+[m
+[32m+[m[32m## 0.147.0 (July 28, 2025)[m
+[32m+[m
+[32m+[m[32mFEATURES:[m
+[32m+[m[32m* kubernetes: add "scale_policy" attribute to k8s cluster resource and data-source[m
+[32m+[m[32m* greenplum: add user and resource group[m
+[32m+[m
+[32m+[m[32mBUG FIXES:[m
+[32m+[m[32m* postgresql: disabling performance diagnostics fix[m
+[32m+[m
+[32m+[m[32m## 0.146.0 (July 15, 2025)[m
+[32m+[m
+[32m+[m[32mFEATURES:[m
+[32m+[m[32m* kafka: `enabled` flag in `ClusterConfig.kafka_ui_config`[m
+[32m+[m[32m* audit_trails: yandex_audit_trails_trail renamed field only_recursive_queries to include_nonrecursive_queries[m
+[32m+[m[32m* ydb_topic: add autopartitioning for topics[m
+[32m+[m[32m* storage: add `yandex_storage_bucket_policy` resource.[m
+[32m+[m[32m* YandexDataProcessing: add autoscaling_service_account_id field[m
+[32m+[m
+[32m+[m[32mENHANCEMENTS:[m
+[32m+[m[32m* yq: add sweeper tests[m
+[32m+[m[32m* gitlab: add update instance resource support[m
+[32m+[m[32m* storage: deprecate `yandex_storage_bucket.policy`[m
+[32m+[m[32m* storage: deprecate `grant` and `acl` attributes of `yandex_storage_bucket` resource[m
+[32m+[m
+[32m+[m[32m## 0.145.0 (July 1, 2025)[m
+[32m+[m
+[32m+[m[32mFEATURES:[m
+[32m+[m[32m* storage: add `yandex_storage_bucket_grant` resource.[m
+[32m+[m[32m* yq: initial support for Yandex Query service: monitoring, object storage, yds, ydb support[m
+[32m+[m[32m* alb: add regex rewrite to http route action[m
+[32m+[m[32m* storage: add `yandex_storage_bucket_iam_binding` resource.[m
+[32m+[m
+[32m+[m[32mBUG FIXES:[m
+[32m+[m[32m* compute: fix updating filesystem for instance groups[m
+[32m+[m[32m* kafka: fix user resource state corruption on creation failure by removing temporary ID assignment[m
+[32m+[m[32m* kafka: resolve secret_access_key terraform drift in S3 sink connector[m
+[32m+[m
+[32m+[m[32mENHANCEMENTS:[m
+[32m+[m[32m* postgresql: remove deprecated field "extension.version" from database resource[m
+[32m+[m[32m* compute: add descriptions for instance group fields[m
+[32m+[m[32m* postgresql: ignore disk size decrease when disk autoscaling is enabled[m
+[32m+[m[32m* postgresql: human readable auto_explain_log_format instead of integers[m
+[32m+[m
+[32m+[m[32m## 0.144.0 (June 19, 2025)[m
+[32m+[m
+[32m+[m[32mFEATURES:[m
+[32m+[m[32m* redis: add `yandex_mdb_redis_user` resource and data-source[m
+[32m+[m[32m* managed_metastore: added resource, datasource, acc-tests, docs[m
+[32m+[m[32m* trino: added 'yandex_trino_cluster' resources[m
+[32m+[m[32m* gitlab: Added instance resource and datasource[m
+[32m+[m[32m* kubernetes: added resources `yandex_kubernetes_cluster_iam_binding` and `yandex_kubernetes_cluster_iam_member`[m
+[32m+[m[32m* trino: added 'yandex_trino_catalog' resource and data-source[m
+[32m+[m[32m* redis: ignore decreasing disk size on autoscaling[m
+[32m+[m[32m* mongodb: ignore decreasing disk size on autoscaling[m
+[32m+[m[32m* alb: added auto_scale_policy field to resourse 'yandex_alb_load_balancer'[m
+[32m+[m
+[32m+[m[32mBUG FIXES:[m
+[32m+[m[32m* mysql: no changes detected on mysql cluster creation when maintenance_window = ANYTIME[m
+[32m+[m[32m* postgresql: no changes detected on postgresql cluster creation when maintenance_window = ANYTIME[m
+[32m+[m[32m* kafka: fix bug with downgrade disk after its autoscale[m
+[32m+[m[32m* postgresql: fix bug leading to panic when user has permissions to non-existent database[m
+[32m+[m[32m* postgresql: fix postgresql settings loss on versions 16-1c and 17-1c[m
+[32m+[m
+[32m+[m[32m## 0.143.0 (June 3, 2025)[m
+[32m+[m
+[32m+[m[32mFEATURES:[m
+[32m+[m[32m* YandexDataProcessing: added oslogin field[m
+[32m+[m[32m* audit_trails: yandex_audit_trails_trail added new field dns_filter[m
+[32m+[m
+[32m+[m[32mBUG FIXES:[m
+[32m+[m[32m* mysql: exception on cluster_v2 creation without description[m
+[32m+[m
+[32m+[m[32m## 0.142.0 (May 22, 2025)[m
+[32m+[m
+[32m+[m[32mFEATURES:[m
+[32m+[m[32m* serverless_eventrouter: timer connector[m
+[32m+[m[32m* spark: added `yandex_spark_cluster` resource[m
+[32m+[m[32m* backup: add run_later, sector_by_sector, validation_enabled, lvm_snapshotting_enabled boolean settings to backup policy resource[m
+[32m+[m[32m* backup: deprecate preserve_file_security_settings and quiesce_snapshotting_enabled in backup policy resource[m
+[32m+[m
+[32m+[m[32mBUG FIXES:[m
+[32m+[m[32m* greenplum: fix issue with `logging` attribute[m
+[32m+[m[32m* kafka: fix update of `enabled` flag in `ClusterConfig.rest_api`[m
+[32m+[m[32m* clickhouse: fix inconsistent result after apply in yandex_mdb_clickhouse_user without settings block[m
+[32m+[m[32m* postgresql: fixing validation error when trying to add an shared preload library that is not present in older versions of postgres[m
+[32m+[m[32m* redis: fix bug with non supported empty zset_max_listpack_entries[m
+[32m+[m[32m* backup: fix error in backup policy resource[m[41m [m
+[32m+[m[32m* postgresql: fix removing fields from user settings[m
+[32m+[m[32m* postgresql: exception on cluster_v2 creation without description[m
+[32m+[m
+[32m+[m[32mENHANCEMENTS:[m
+[32m+[m[32m* clickhouse: add timeouts block to yandex_mdb_clickhouse_user resource[m
+[32m+[m
+[32m+[m[32mWARNING:[m
+[32m+[m[32m* kafka: deprecate `log_preallocate` attribute in `kafka_config` attribute in `kafka` entity of `yandex_mdb_kafka_cluster` resource and data source.[m
+[32m+[m[32m* kafka: deprecate `preallocate` attribute in `topic_config` entity of `yandex_mdb_kafka_topic` resource and data source.[m
+[32m+[m[32m* clickhouse: deprecated user and database blocks in yandex_mdb_clickhouse_cluster in favor of new separated resources[m
+[32m+[m
+[32m+[m[32m## 0.141.0 (April 28, 2025)[m
+[32m+[m
+[32m+[m[32mFEATURES:[m
+[32m+[m[32m* kafka: add new kafka-user role ACCESS_ROLE_TOPIC_ADMIN[m
+[32m+[m[32m* kafka: `enabled` flag in `ClusterConfig.rest_api`[m
+[32m+[m[32m* clickhouse: generate password using Connection Manager for new user resource[m
+[32m+[m[32m* redis: add "auth_sentinel" attribute and "zset_max_listpack_entries" to resources and datasources[m
+[32m+[m[32m* airflow: possibility to specify maintenance window and versions of Apache Airflow and Python[m
+[32m+[m[32m* alb: add "allow_zonal_shift" attribute to yandex_alb_load_balancer resource and datasource[m
+[32m+[m[32m* IAM: added new resource yandex_iam_workload_identity_oidc_federation_iam_binding[m
+[32m+[m
+[32m+[m[32mBUG FIXES:[m
+[32m+[m[32m* clickhouse: create shard with correct weight without update[m
+[32m+[m[32m* clickhouse: added retries for API requests with unavailable error codes[m
+[32m+[m[32m* postgresql: fix disabling access flags[m
+[32m+[m[32m* redis: fix update access flags[m
+[32m+[m[32m* connection_manager: fix (known after apply) plan diff on each terraform apply for clusters without connman integration[m
+[32m+[m[32m* postgresql: fix cluster poolerConfig update masks[m
+[32m+[m
+[32m+[m[32m## 0.140.1 (April 3, 2025)[m
+[32m+[m
+[32m+[m[32mBUG FIXES:[m
+[32m+[m[32m* connection_manager: fix NPE for clickhouse, mysql and postgresql clusters without connection-manager integration[m
+[32m+[m
+[32m+[m[32m## 0.140.0 (March 31, 2025)[m
+[32m+[m
+[32m+[m[32mFEATURES:[m
+[32m+[m[32m* postgresql: generate password using Connection Manager[m
+[32m+[m[32m* greenplum: add `service_account_id` to acceess Yandex Cloud resources. Add `logging` resource to configure logs delivery to Yandex Cloud Logging.[m
+[32m+[m[32m* network_load_balancer: added `allow_zonal_shift` option[m
+[32m+[m[32m* mysql: generate password using Connection Manager[m
+[32m+[m[32m* provider: new retry policy[m
+[32m+[m[32m* ydb: yandex_ydb_database_dedicated add new field security_group_ids[m
+[32m+[m[32m* clickhouse: generate password using Connection Manager[m
+[32m+[m[32m* airflow: added `yandex_airflow_cluster` datasource[m
+[32m+[m[32m* provider: update retry throttling policy[m
+[32m+[m[32m* ymq: add field "tags" to yandex_message_queue[m
+[32m+[m[32m* iot: added attribute `labels` to resource and datasource yandex_iot_core_device[m
+[32m+[m
+[32m+[m[32mBUG FIXES:[m
+[32m+[m[32m* clickhouse: fix docs example for user and database resources[m
+[32m+[m
+[32m+[m[32mENHANCEMENTS:[m
+[32m+[m[32m* airflow: added acceptance tests and docs for resource and datasource[m
+[32m+[m
+[32m+[m[32m## 0.139.0 (February 27, 2025)[m
+[32m+[m
+[32m+[m[32mFEATURES:[m
+[32m+[m[32m* clickhouse: added `jdbc_bridge` setting for server configuration[m
+[32m+[m[32m* clickhouse: new resource and datasource `yandex_mdb_clickhouse_database`[m
+[32m+[m[32m* clickhouse: new resource and datasource `yandex_mdb_clickhouse_user`[m
+[32m+[m[32m* greenplum: remove old 6.22 Greenplum version support[m
+[32m+[m[32m* greenplum: support new Greenplum config parameters "gp_enable_global_deadlock_detector" and "gp_global_deadlock_detector_period"[m
+[32m+[m[32m* backup: add to `yandex_backup_policy` file_filters setting[m
+[32m+[m
+[32m+[m[32mBUG FIXES:[m
+[32m+[m[32m* resource_vpc_security_group_rule: fix resource import from v0.129.0 and earlier[m
+[32m+[m
+[32m+[m[32mENHANCEMENTS:[m
+[32m+[m[32m* provider: updated yandex cloud go sdk version[m
+[32m+[m[32m* yandex_ydb_table_changefeed: change TypeSet to TypeList for best performance[m
+[32m+[m
+[32m+[m[32m## 0.138.0 (February 14, 2025)[m
+[32m+[m
+[32m+[m[32mBUG FIXES:[m
+[32m+[m[32m* redis: fix panic in terraform provider when applying or importing cluster with empty client_output_buffer_limit settings[m
+[32m+[m
+[32m+[m[32m## 0.137.0 (February 11, 2025)[m
+[32m+[m
+[32m+[m[32mFEATURES:[m
+[32m+[m[32m* iam: added attributes `scopes` for API Key[m
+[32m+[m[32m* iam: added `update` method for for API Key[m
+[32m+[m[32m* serverless: `yandex_serverless_container` resource and data source now have `metadata_options` parameter[m
+[32m+[m[32m* serverless: `yandex_function` resource and data source now have `metadata_options` parameter[m
+[32m+[m[32m* mongodb: added web_sql access[m
+[32m+[m
+[32m+[m[32mBUG FIXES:[m
+[32m+[m[32m* postgresql: the timeout for the cluster creation request is at least 5 minute[m
+[32m+[m[32m* datasphere: removed unused `commit_mode` and `ide` attributes of yandex_datasphere_project resource causing import crashes[m
+[32m+[m
+[32m+[m[32m## 0.136.0 (January 30, 2025)[m
+[32m+[m
+[32m+[m[32mFEATURES:[m
+[32m+[m[32m* OrganizationManager: Added resources for organization manager group mapping and group mapping items[m
+[32m+[m[32m* YandexDataProcessing: Added log_group_id field[m
+[32m+[m[32m* YandexDataProcessing: Added environment field[m
+[32m+[m[32m* CertificateManager: added resources `yandex_cm_certificate_iam_binding` and `yandex_cm_certificate_iam_member`[m
+[32m+[m[32m* Lockbox: added resource `yandex_lockbox_secret_iam_member`[m
+[32m+[m[32m* KMS: added resources `yandex_kms_symmetric_key_iam_member`, `yandex_kms_asymmetric_signature_key_iam_member` and `yandex_kms_asymmetric_encryption_key_iam_member`[m
+[32m+[m
+[32m+[m[32mBUG FIXES:[m
+[32m+[m[32m* yandex_ydb_table_changefeed: fix cdc import[m
+[32m+[m[32m* smartcapcha: fix documentation for the resource and datasource[m
+[32m+[m[32m* IAM: remove field length validation for WLI resources and data-sources[m
+[32m+[m[32m* clickhouse: fix enable_ssl_certificate_verification setting on update[m
+[32m+[m[32m* resource_yandex_compute_instance: remove allow_stopping_for_update for instance file system changes[m
+[32m+[m
+[32m+[m[32mENHANCEMENTS:[m
+[32m+[m[32m* YandexDataProcessing: Actualize name of Yandex Data Processing service[m
+[32m+[m
+[32m+[m[32m## 0.135.0 (December 18, 2024)[m
+[32m+[m
+[32m+[m[32mFEATURES:[m
+[32m+[m[32m* kafka: `mdb_kafka_cluster` resource and data source now have `kraft` parameter`[m
+[32m+[m[32m* compute: support disk encryption[m
+[32m+[m
+[32m+[m[32mBUG FIXES:[m
+[32m+[m[32m* audit_trails: `yandex_audit_trails_trail` fixed excluded_events block handling[m
+[32m+[m[32m* loadtesting: fix terraform import acceptance test[m
+[32m+[m
+[32m+[m[32mENHANCEMENTS:[m
+[32m+[m[32m* opensearch: use state hosts when no changes in node-groups configuration[m
+[32m+[m
+[32m+[m[32mWARNING:[m
+[32m+[m[32m* clickhouse: field `service_account_id` is no longer requested from cluster configuration and will alwayse be update to the set value from resource[m
+[32m+[m[32m* postgresql: deprecate `host.priority` and `host_master_name` fields.[m
+[32m+[m
+[32m+[m[32m## 0.134.0 (December 3, 2024)[m
+[32m+[m
+[32m+[m[32mFEATURES:[m
+[32m+[m[32m* redis: add parameters use_luajit and io_threads_allowed[m
+[32m+[m[32m* redis: added 9 new parameters to config spec[m
+[32m+[m[32m* alb: add keep_connections_on_host_health_failure flag to yandex_alb_backend_group stream backend.[m
+[32m+[m[32m* serverless: `yandex_serverless_container` resource and data source now have `runtime` parameter[m
+[32m+[m[32m* cdn: add labels in cdn resource schema[m
+[32m+[m[32m* alb: add support of custom healthcheck statuses for backend group http healthcheck[m
+[32m+[m
+[32m+[m[32mBUG FIXES:[m
+[32m+[m[32m* serverless: `yandex_serverless_container` resource and data source now correctly handle absence of revision[m
+[32m+[m
+[32m+[m[32m## 0.133.0 (November 19, 2024)[m
+[32m+[m
+[32m+[m[32mFEATURES:[m
+[32m+[m[32m* alb: add rate limiter to virtual host[m
+[32m+[m[32m* serverless: added new resources yandex_serverless_eventrouter_bus, yandex_serverless_eventrouter_connector, yandex_serverless_eventrouter_rule[m
+[32m+[m[32m* serverless: added new data sources yandex_serverless_eventrouter_bus, yandex_serverless_eventrouter_connector, yandex_serverless_eventrouter_rule[m
+[32m+[m[32m* alb: add `idle_timeout` attribute for Stream and TLS Stream handlers[m
+[32m+[m[32m* postgresql: add postgresql 17 support[m
+[32m+[m
+[32m+[m[32mBUG FIXES:[m
+[32m+[m[32m* serverless: `yandex_function` resource and data source now correctly handle absence of version[m
+[32m+[m[32m* lockbox: `yandex_lockbox_secret` no longer creates versions on its own.[m
+[32m+[m[32m* clickhouse: fixed adding two hosts with same zone instead of one[m
+[32m+[m[32m* ClickHouse: fix yandex_mdb_clickhouse_cluster segfault on empty kafka settings[m
+[32m+[m
+[32m+[m[32mENHANCEMENTS:[m
+[32m+[m[32m* vpc: improve security_group_rule validation[m
+[32m+[m
+[32m+[m[32m## 0.132.0 (November 5, 2024)[m
+[32m+[m
+[32m+[m[32mFEATURES:[m
+[32m+[m[32m* Marketplace: **New Resource**: `yandex_kubernetes_marketplace_helm_release`[m
+[32m+[m[32m* IAM: add `yandex_organizationmanager_saml_federation.security_settings.force_authn` parameter[m
+[32m+[m[32m* IAM: make `yandex_organizationmanager_saml_federation.security_settings.encrypted_assertions` optional and computed[m
+[32m+[m
+[32m+[m[32mBUG FIXES:[m
+[32m+[m[32m* compute: Fix wrong argument name in host_affinity_rules block, from "value" to "values" in docs and templates.[m
+[32m+[m[32m* serverless: fixed `yandex_serverless_container` `concurrency` attribute handling[m
+[32m+[m[32m* serverless: fixed `yandex_function` resource's `execution_timeout` attribute handling[m
+[32m+[m[32m* serverless: fix error handling for incorrect parameters in ymq triggers[m
+[32m+[m
+[32m+[m[32mENHANCEMENTS:[m
+[32m+[m[32m* provider: updated yandex cloud go sdk version[m
+[32m+[m
+[32m+[m[32m## 0.131.0 (October 22, 2024)[m
+[32m+[m
+[32m+[m[32mFEATURES:[m
+[32m+[m[32m* redis: added backup_window_start[m
+[32m+[m[32m* loadtesting: added `log_settings` parameter group and `log_group_id` parameter to `log_settings` in `resource_yandex_loadtesting_agent` resource.[m
+[32m+[m
+[32m+[m[32mBUG FIXES:[m
+[32m+[m[32m* compute: fix bug with update instance network interfaces[m
+[32m+[m[32m* storage: fix use of iam token instead of creds[m
+[32m+[m[32m* opensearch: fix managing empty in `description`[m
+[32m+[m[32m* yandex_ydb_topic: fix conflicts in schema[m
+[32m+[m[32m* yandex_ydb_coordination: fix path[m
+[32m+[m[32m* yandex_ydb_table: fix ttl units (max week)[m
+[32m+[m
+[32m+[m[32mENHANCEMENTS:[m
+[32m+[m[32m* vpc: allow inplace update of security_group_rule resource[m
+[32m+[m
+[32m+[m[32m## 0.130.0 (October 8, 2024)[m
+[32m+[m
+[32m+[m[32mFEATURES:[m
+[32m+[m[32m* greenplum: add background_activities configs: analyze&vacuum and query_killers script configs[m
+[32m+[m[32m* clickhouse: added `background_move_pool_size`, `background_distributed_schedule_pool_size` for server configuration[m
+[32m+[m[32m* clickhouse: added `background_buffer_flush_schedule_pool_size`, `background_common_pool_size` for server configuration[m
+[32m+[m[32m* clickhouse: added `number_of_free_entries_in_pool_to_execute_mutation` for merge tree configuration[m
+[32m+[m[32m* clickhouse: added `allow_remote_fs_zero_copy_replication`, `max_bytes_to_merge_at_max_space_in_pool` for merge tree configuration[m
+[32m+[m[32m* clickhouse: added `inactive_parts_to_delay_insert`, `inactive_parts_to_throw_insert` for merge tree configuration[m
+[32m+[m[32m* clickhouse: added `format_regexp_skip_unmatched`, `format_regexp`, `date_time_output_format` for user settings[m
+[32m+[m[32m* clickhouse: added `input_format_with_names_use_header`, `input_format_null_as_default`, `any_join_distinct_right_table_keys` for user settings[m
+[32m+[m[32m* clickhouse: added `join_algorithm` for user settings[m
+[32m+[m[32m* clickhouse: added `session_log_retention_time`, `zookeeper_log_enabled`, `zookeeper_log_retention_size` for server configuration[m
+[32m+[m[32m* clickhouse: added `zookeeper_log_retention_time` for server configuration[m
+[32m+[m[32m* clickhouse: added `backup_retain_period_days` for cluster settings[m[41m [m
+[32m+[m[32m* clickhouse: added `date_time_input_format` for user settings[m
+[32m+[m[32m* clickhouse: added `opentelemetry_span_log_enabled`, `opentelemetry_span_log_retention_size` for server configuration[m
+[32m+[m[32m* clickhouse: added `opentelemetry_span_log_retention_time`, `query_views_log_enabled` for server configuration[m
+[32m+[m[32m* clickhouse: added `query_views_log_retention_size`, `query_views_log_retention_time`, asynchronous_metric_log_enabled` for server configuration[m
+[32m+[m[32m* clickhouse: added `asynchronous_metric_log_retention_size`, `asynchronous_metric_log_retention_time` for server configuration[m
+[32m+[m[32m* clickhouse: added `session_log_enabled`, `session_log_retention_size`, `session_log_retention_time` for server configuration[m
+[32m+[m[32m* clickhouse: added `zookeeper_log_enabled`, `zookeeper_log_retention_size`, `zookeeper_log_retention_time` for server configuration[m
+[32m+[m[32m* clickhouse: added `asynchronous_insert_log_enabled`, `asynchronous_insert_log_retention_size` for server configuration[m
+[32m+[m[32m* clickhouse: added `asynchronous_insert_log_retention_time` for server configuration[m
+[32m+[m[32m* object_storage: iam integration, access_key and secret_key are optional now[m
+[32m+[m[32m* greenplum: add `master_host_group_ids` and `segment_host_group_ids` for greenplum cluster configureation[m
+[32m+[m[32m* clickhouse: added `insert_quorum_parallel`, `deduplicate_blocks_in_dependent_materialized_views` for user settings[m
+[32m+[m[32m* SmartWebSecurity: **New Resource:** `yandex_sws_waf_profile`[m
+[32m+[m[32m* SmartWebSecurity: **New Resource:** `yandex_sws_advanced_rate_limiter_profile`[m
+[32m+[m[32m* SmartWebSecurity: **New Data Source:** `yandex_sws_waf_profile`[m
+[32m+[m[32m* SmartWebSecurity: **New Data Source:** `yandex_sws_advanced_rate_limiter_profile`[m
+[32m+[m[32m* SmartWebSecurity: **New Data Source:** `yandex_sws_waf_rule_set_descriptor`[m
+[32m+[m[32m* SmartWebSecurity: added documentation for SmartWebSecurity providers[m
+[32m+[m[32m* SmartCaptcha: added documentation for SmartCaptcha providers[m
+[32m+[m[32m* lockbox: `password_payload_specification` support[m
+[32m+[m[32m* backup: yandex_backup_policy_bindings check provider activated[m
+[32m+[m[32m* compute: added `hardware_generation` to resources and data sources `yandex_compute_image`, `yandex_compute_disk`, `yandex_compute_snapshot`[m
+[32m+[m[32m* compute: added read only `hardware_generation` to the resource and data source `yandex_compute_instance`[m
+[32m+[m
+[32m+[m[32mBUG FIXES:[m
+[32m+[m[32m* postgresql: ix no changes when drop all permissions for user[m
+[32m+[m[32m* serverless: fixed log_options attribute diff generation[m
+[32m+[m[32m* clickhouse: actualize ClickHouse versions in tests[m
+[32m+[m[32m* redis: fix access options on update[m
+[32m+[m[32m* opensearch: improve handling "outside" changes and fix issue with inconsistent result after apply in `subnet_ids`[m
+[32m+[m[32m* vpc: fixed processing of yandex_vpc_private_endpoint.endpoint_address[m
+[32m+[m[32m* opensearch: fix nil pointer dereference while delete dashboards[m
+[32m+[m[32m* mongodb: handle deleted user from not terraform for terraform resource[m
+[32m+[m
+[32m+[m[32mENHANCEMENTS:[m
+[32m+[m[32m* audit_trails: yandex_audit_trails_trail added new field filtering_policy[m
+[32m+[m[32m* mdb: Support `NetworkId` field in `UpdateClusterRequest` by `resource_yandex_mdb_*_cluster`[m
+[32m+[m[32m* object_storage: encapsulate all s3 logic in one module[m
+[32m+[m[32m* loadtesting: add computed_labels parameter for yandex_loadtesting_agent resource[m
+[32m+[m[32m* provider: migrate to semi-generated documentation[m
+[32m+[m
+[32m+[m[32m## 0.129.0 (September 10, 2024)[m
+[32m+[m
+[32m+[m[32mFEATURES:[m
+[32m+[m[32m* IAM: added new resources `yandex_iam_workload_identity_federated_credential` and `yandex_iam_workload_identity_oidc_federation`[m
+[32m+[m[32m* IAM: added new data sources `yandex_iam_workload_identity_federated_credential` and `yandex_iam_workload_identity_oidc_federation`[m
+[32m+[m[32m* serverless: added object `mounts` to the resource and data source `yandex_function`[m
+[32m+[m[32m* serverless: added object `mounts` to the resource and data source `yandex_serverless_container`[m
+[32m+[m[32m* greenplum: added `yandex_query` to `access` section.[m
+[32m+[m[32m* vpc: added `yandex_vpc_private_endpoint` resource[m
+[32m+[m[32m* iam: added attributes `scope` and `expires_At` for API Key[m
+[32m+[m[32m* vpc: added `yandex_vpc_private_endpoint` data source[m
+[32m+[m[32m* redis: added web_sql and data_lens access[m
+[32m+[m[32m* airflow: added `yandex_airflow_cluster` resource[m
+[32m+[m
+[32m+[m[32mBUG FIXES:[m
+[32m+[m[32m* redis: fix tests for update redis version[m
+[32m+[m[32m* yandex_message_queue: S3 API response deserialization error was fixed[m
+[32m+[m
+[32m+[m[32mENHANCEMENTS:[m
+[32m+[m[32m* yandex_object_storage: reduce retry time for object storage resources[m
+[32m+[m[32m* opensearch: change type for `subnet_ids` field from `set` to `list`[m
+[32m+[m[32m* iam: `yandex_iam_service_account_static_access_key` also includes `access_key` in `output_to_lockbox`[m
+[32m+[m[32m* iam: when IAM key is removed (or `output_to_lockbox` modified), the Lockbox version is destroyed[m
+[32m+[m
+[32m+[m[32mWARNING:[m
+[32m+[m[32m* serverless: object `storage_mounts` marked as DEPRECATED in the resource and data source `yandex_function`[m
+[32m+[m[32m* serverless: object `storage_mounts` marked as DEPRECATED in the resource and data source `yandex_serverless_container`[m
+[32m+[m
+[32m+[m[32m## 0.128.0 (August 30, 2024)[m
+[32m+[m
+[32m+[m[32mFEATURES:[m
+[32m+[m[32m* mongodb: added `disk_size_autoscaling` support for all host types in `resource_yandex_mdb_mongodb_cluster`[m
+[32m+[m[32m* iam: added data source `yandex_iam_service_agent`[m
+[32m+[m[32m* clickhouse: added `log_query_threads`, `max_insert_threads`, `use_hedged_requests`, `idle_connection_timeout` for user settings[m
+[32m+[m[32m* clickhouse: added `hedged_connection_timeout_ms`, `load_balancing`, `prefer_localhost_replica` for user settings[m
+[32m+[m[32m* clickhouse: added `merge_max_block_size`, `check_sample_column_is_correct` for merge tree configuration[m
+[32m+[m[32m* clickhouse: added `max_merge_selecting_sleep_ms`, `max_cleanup_delay_period` for merge tree configuration[m
+[32m+[m[32m* clickhouse: added `path_column_name`, `time_column_name`, `value_column_name`, `version_column_name` for graphite configuration[m
+[32m+[m[32m* clickhouse: added `debug`, `auto_offset_reset` for kafka integration settings[m
+[32m+[m[32m* clickhouse: added `query_masking_rules`, `dictionaries_lazy_load`, `query_cache` for server configuration[m
+[32m+[m
+[32m+[m[32mBUG FIXES:[m
+[32m+[m[32m* ycp_ydb_topic: fix issues with topics[m
+[32m+[m[32m* yandex_organizationmanager_saml_federation_user_account: Fix provider crashing on missing federation claim[m
+[32m+[m[32m* yandex_lockbox_secret_iam_binding: fix error on empty members list[m
+[32m+[m
+[32m+[m[32mENHANCEMENTS:[m
+[32m+[m[32m* redis: allow zero value for `disk_size_limit` to disable disk size autoscaling[m
+[32m+[m
+[32m+[m[32m## 0.127.0 (August 13, 2024)[m
+[32m+[m
+[32m+[m[32mFEATURES:[m
+[32m+[m[32m* backup: added `yandex_backup_policy_bindings` resource[m
+[32m+[m[32m* opensearch: add `node_group` name to `hosts` list[m
+[32m+[m[32m* iam: `yandex_iam_service_account_key`, `yandex_iam_service_account_api_key` and `yandex_iam_service_account_static_access_key` now can use `output_to_lockbox`[m
+[32m+[m[32m* mongodb: migrate api to unified config[m
+[32m+[m[32m* storage: support `object_size_greater_than`, `object_size_less_than` in bucket lifecycle configuration in `yandex_storage_bucket` resource[m
+[32m+[m[32m* opensearch: allow setting saml authorization for dashboards[m
+[32m+[m[32m* datatransfer: added clickhouse_cluster_name setting for clickhouse endpoints[m
+[32m+[m
+[32m+[m[32mBUG FIXES:[m
+[32m+[m[32m* lockbox: yandex_lockbox_secret_version and yandex_lockbox_secret_version_hashed will schedule version deletion[m
+[32m+[m[32m* opensearch: empty or missing desription and/or labels fields will no longer cause an error[m
+[32m+[m[32m* opensearch: fix error while first add dashboards to the existing cluster[m
+[32m+[m[32m* opensearch: fix inconsistent result after apply for labels, description and security_group_ids fields[m
+[32m+[m
+[32m+[m[32mENHANCEMENTS:[m
+[32m+[m[32m* serverless: Added provision_policy to serverless containers[m
+[32m+[m[32m* YDBTopics: add missing documentation parameters[m
+[32m+[m[32m* postgresql: pass UpdateMask in PostgreSQL Update Database Request[m
+[32m+[m[32m* compute: support `auto_scale_type` in `scale_policy.auto_scale` in `compute_instance_group` resource and datasource[m
+[32m+[m
+[32m+[m[32m## 0.126.0 (July 30, 2024)[m
+[32m+[m
+[32m+[m[32mFEATURES:[m
+[32m+[m[32m* redis: added `disk_size_autoscaling` field for update method in `resource_yandex_mdb_redis_cluster`[m
+[32m+[m[32m* opensearch: allow apply changes in `zone_ids` and/or `network_ids` with other changes, also allow change `assign_public_ip`[m[41m [m
+[32m+[m[32m* backup: make `yandex_backup_policy` data source by name[m
+[32m+[m
+[32m+[m[32mBUG FIXES:[m
+[32m+[m[32m* opensearch: fixed apply changes when `plugins` missing[m
+[32m+[m[32m* opensearch: update state when no changes in config section[m
+[32m+[m[32m* opensearch: unexpected plugins null value after apply[m
+[32m+[m[32m* yandex_compute_instance: disabled recreating instance on update gpus[m
+[32m+[m
+[32m+[m[32mENHANCEMENTS:[m
+[32m+[m[32m* kubernetes: deprecate version 1.26[m
+[32m+[m
+[32m+[m[32m## 0.124.0 (July 16, 2024)[m
+[32m+[m
+[32m+[m[32mFEATURES:[m
+[32m+[m[32m* backup: added `yandex_backup_policy` data source[m
+[32m+[m[32m* kafka: added `disk_size_autoscaling` field for update method in `resource_yandex_mdb_kafka_cluster`[m
+[32m+[m[32m* backup: add scheduling backup sets, fix max_count retention rule[m
+[32m+[m[32m* opensearch: migrate from SDKv2 to framework. Improve plan output.[m
+[32m+[m
+[32m+[m[32mBUG FIXES:[m
+[32m+[m[32m* storage: fix cancellation in bucket operation retries[m
+[32m+[m[32m* functions: unsupported loggroup_id field is removed from function schema[m
+[32m+[m[32m* opensearch: fix remove/add network acceptance test[m
+[32m+[m
+[32m+[m[32mENHANCEMENTS:[m
+[32m+[m[32m* kafka: disabled recreation of kafka cluster after updating `disk_type_id` field in `resource_yandex_mdb_kafka_cluster`[m
+[32m+[m
+[32m+[m[32m## 0.123.0 (July 2, 2024)[m
+[32m+[m
+[32m+[m[32mFEATURES:[m
+[32m+[m[32m* mongodb: support host_parameters and update hosts operation[m
+[32m+[m[32m* Serverless: add concurrency in function resource schema and data source function schema[m
+[32m+[m[32m* serverless: added `execution_timeout` attribute to `api_gateway` resource and data source[m
+[32m+[m[32m* SmartWebSecurity: **New Resource:** `yandex_sws_security_profile`[m
+[32m+[m[32m* SmartCaptcha: **New Resource:** `yandex_smartcaptcha_captcha`[m
+[32m+[m[32m* SmartWebSecurity: **New Data Source:** `yandex_sws_security_profile`[m
+[32m+[m[32m* SmartCaptcha: **New Data Source:** `yandex_smartcaptcha_captcha`[m
+[32m+[m[32m* compute: add access binding resource for `disk` resource.[m
+[32m+[m[32m* compute: add access binding resource for `disk_placement_group` resource.[m
+[32m+[m[32m* compute: add access binding resource for `file_system` resource.[m
+[32m+[m[32m* compute: add access binding resource for `gpu_cluster` resource.[m
+[32m+[m[32m* compute: add access binding resource for `image` resource.[m
+[32m+[m[32m* compute: add access binding resource for `instance` resource.[m
+[32m+[m[32m* compute: add access binding resource for `placement_group` resource.[m
+[32m+[m[32m* compute: add access binding resource for `snapshot` resource.[m
+[32m+[m[32m* compute: add access binding resource for `snapshot_schedule` resource.[m
+[32m+[m
+[32m+[m[32mBUG FIXES:[m
+[32m+[m[32m* ClickHouse: enable copy_schema_on_new_hosts by default[m
+[32m+[m
+[32m+[m[32m## 0.122.0 (June 19, 2024)[m
+[32m+[m
+[32m+[m[32mBUG FIXES:[m
+[32m+[m[32m* opensearch: fix opensearch acceptance test[m
+[32m+[m[32m* alb: fix panic error in Grpc Healthcheck[m
+[32m+[m
+[32m+[m[32mENHANCEMENTS:[m
+[32m+[m[32m* provider: freeze goreleaser version[m
+[32m+[m[32m* postgresql: update PostgreSQL Host tests[m
+[32m+[m[32m## 0.121.0 (June 5, 2024)[m
+[32m+[m
+[32m+[m[32mFEATURES:[m
+[32m+[m[32m* ydb: add imortant consumer flag to yandex_ydb_topic[m
+[32m+[m
+[32m+[m[32m## 0.120.0 (June 4, 2024)[m
+[32m+[m
+[32m+[m[32mFEATURES:[m
+[32m+[m[32m* **New Resource:** `yandex_lockbox_secret_version_hashed` that stores sensitive values in hash form[m
+[32m+[m[32m* k8s: fix to pass `AllocationPolicy.Location` config during update as is[m
+[32m+[m
+[32m+[m[32mBUG FIXES:[m
+[32m+[m[32m* opensearch: allow change zone_ids and subnet_ids[m
+[32m+[m[32m* clickhouse: check Cloud Storage data cache parameters[m
+[32m+[m[32m* postgresql create: set disk_size_autoscaling after cluster is created[m
+[32m+[m[32m* Actualize ClickHouse versions in tests[m
+[32m+[m
+[32m+[m[32mENHANCEMENTS:[m
+[32m+[m[32m* postgresql: add exponential retry for all MDB().PostgreSQL().Cluster().ListHosts calls[m
+[32m+[m[32m* opensearch: improve acceptance tests[m
+[32m+[m[32m* datatransfer: added `metrika_source` in `yandex_datatransfer_endpoint` resource.[m
+[32m+[m[32m* provider: upgrade go version to 1.21[m
+[32m+[m[32m* increase timeouts for `mongodb` and `redis` resources[m
+[32m+[m[32m* opensearch: add retry on conflicting operation error[m
+[32m+[m
+[32m+[m[32m## 0.119.0 (May 21, 2024)[m
+[32m+[m
+[32m+[m[32mFEATURES:[m
+[32m+[m[32m* postgresql: add 15-1c support[m
+[32m+[m
+[32m+[m[32mENHANCEMENTS:[m
+[32m+[m[32m* alb: suppress diff for empty object and nil value of http listener redirect object;[m
+[32m+[m[32m* loadtesting: added `platform_id` parameter for `yandex_loadtesting_agent` resource[m
+[32m+[m
+[32m+[m[32m## 0.118.0 (May 15, 2024)[m
+[32m+[m
+[32m+[m[32mFEATURES:[m
+[32m+[m[32m* no diff on migrate mongodb users to separate resource[m
+[32m+[m[32m* clickhouse: batch hosts creation and deletion[m
+[32m+[m[32m* Add support for attach detach instance network interfaces[m
+[32m+[m
+[32m+[m[32mBUG FIXES:[m
+[32m+[m[32m* clickhouse: save implicit zookeeper subcluster on hosts changes[m
+[32m+[m[32m* redis: fix bug with enable sharding, no longer recreates cluster[m
+[32m+[m[32m* serverless: fixed yandex_function_scaling_policy resource import[m
+[32m+[m
+[32m+[m[32mENHANCEMENTS:[m
+[32m+[m[32m* clarified id value in the documentation for `yandex_alb_virtual_host` resource[m
+[32m+[m
+[32m+[m[32m## 0.117.0 (April 25, 2024)[m
+[32m+[m
+[32m+[m[32mFEATURES:[m
+[32m+[m[32m* add provider_cname in cdn resource schema and set it for read and update operations.[m
+[32m+[m
+[32m+[m[32mENHANCEMENTS:[m
+[32m+[m[32m* opensearch: add `hosts` computed attribute[m
+[32m+[m[32m* opensearch: replace deprecated methods and logger[m[41m [m
+[32m+[m
+[32m+[m[32m## 0.116.0 (April 18, 2024)[m
+[32m+[m
+[32m+[m[32mFEATURES:[m
+[32m+[m[32m* add MongoDB parameter minSnapshotHistoryWindowInSeconds[m
+[32m+[m[32m* serverless: support `tmpfs_size` attribute in `yandex_function` resource[m
+[32m+[m
+[32m+[m[32mBUG FIXES:[m
+[32m+[m[32m* storage: added grant validation in `yandex_storage_bucket` resource[m
+[32m+[m[32m* terraform import resource_yandex_mdb_postgresql_cluster fix[m
+[32m+[m[32m* fix documentation for `yandex_cm_certificate` resource[m
+[32m+[m[32m* clickhouse: fixed default shard-name parameter when create cluster[m
+[32m+[m
+[32m+[m[32m## 0.115.0 (April 10, 2024)[m
+[32m+[m
+[32m+[m[32mFEATURES:[m
+[32m+[m[32m* mongodb: added delete timeout[m
+[32m+[m[32m* mongodb: added DISABLED value to net.Compressors[m
+[32m+[m
+[32m+[m[32mBUG FIXES:[m
+[32m+[m[32m* update terraform-plugin-framework terraform-plugin-mux[m
+[32m+[m[32m* fix test in yandex_mdb_mongodb_user[m[41m [m
+[32m+[m[32m* fix nil pointer panic during the process of the opensearch resource deployment[m
+[32m+[m
+[32m+[m[32mENHANCEMENTS:[m
+[32m+[m[32m* loadtesting: added `update` method for `yandex_loadtesting_agent` resource[m
+[32m+[m[32m* add exponential MDB().PostgreSQL().Cluster().ListHosts() retry[m
+[32m+[m[32m* added seffion affinity documentation for `yandex_alb_backend_group` resource and datasource[m
+[32m+[m
+[32m+[m[32m## 0.114.0 (April 3, 2024)[m
+[32m+[m
+[32m+[m[32mBUG FIXES:[m
+[32m+[m[32m* yandex_ydb_table_changefeed: change `supported_codecs` type.[m
+[32m+[m[32m* vpc: fixed parameters of `dns_record` in `yandex_vpc_update` resource[m
+[32m+[m[32m* redis: fixed `upgrade` version problem[m
+[32m+[m[32m* postgresql: host.name field changing works[m
+[32m+[m
+[32m+[m[32mENHANCEMENTS:[m
+[32m+[m[32m* dns: added `deletion_protection` parameter to `yandex_dns_zone` resource and datasource.[m
+[32m+[m[32m* kms: support for resolving by name in `yandex_kms_symmetric_key` data source[m
+[32m+[m
+[32m+[m[32m## 0.113.0 (March 26, 2024)[m
+[32m+[m
+[32m+[m[32mFEATURES:[m
+[32m+[m[32m* **New Resource:** `yandex_audit_trails_trail`[m
+[32m+[m[32m* **New Data Source:** `yandex_audit_trails_trail`[m
+[32m+[m[32m* serverless: complete update support for triggers[m
+[32m+[m
+[32m+[m[32mBUG FIXES:[m
+[32m+[m[32m* greenplum: fixed `pxf_config` fetching in yandex_mdb_greenplum_cluster datasource.[m
+[32m+[m
+[32m+[m[32mENHANCEMENTS:[m
+[32m+[m[32m* loadtesting: added `labels` parameter to `yandex_loadtesting_agent` resource.[m
+[32m+[m[32m* compute: change `secondary_disk` attribute type from List to Set in `instance` resource.[m
+[32m+[m[32m* greenplum: fixed `pxf_config` fetching in yandex_mdb_greenplum_cluster datasource.[m
+[32m+[m[32m* vpc: allow to change cidrs in subnet (v4_cidr_blocks)[m
+[32m+[m[32m* vpc: add `dns_record` attribute in `yandex_vpc_address` resource and data source[m
+[32m+[m
+[32m+[m[32m## 0.112.0 (March 12, 2024)[m
+[32m+[m[32mBUG FIXES:[m
+[32m+[m[32m* open_search: fix nil pointer panic during the process of the yandex_mdb_opensearch_cluster resourse deployment[m
+[32m+[m[32m* mongodb: fix empty default mongod/mongos compressors[m
+[32m+[m[32m* storage: removed default value from optional `object_lock_legal_hold_status` attribute in `object` resource[m
+[32m+[m
+[32m+[m[32mENHANCEMENTS:[m
+[32m+[m[32m* datatransfer: added `yds_source` and `yds_target` in `yandex_datatransfer_endpoint` resource.[m
+[32m+[m[32m* datatransfer: added `runtime` and `transformation` parameters in `yandex_datatransfer_transfer` resource.[m
+[32m+[m[32m* datatransfer: added `changefeed_custom_name` parameter to ydb_source in `yandex_datatransfer_endpoint` resource.[m
+[32m+[m[32m* datatransfer: added `unescape_string_values` parameter to `tskv_parser` and `json_parser` in `yandex_datatransfer_endpoint` resource.[m
+[32m+[m[32m* kubernetes: deprecate version 1.25[m
+[32m+[m
+[32m+[m[32m## 0.111.0 (March 06, 2024)[m
+[32m+[m[32mBUG FIXES:[m
+[32m+[m[32m* k8s: fixed type of EtcdClusterSize[m
+[32m+[m
+[32m+[m[32m## 0.110.0 (March 04, 2024)[m
+[32m+[m[32mFEATURES:[m
+[32m+[m[32m* **New Resource:** `yandex_dns_zone_iam_binding`[m
+[32m+[m[32m* compute: support `metadata_options` in `instance_template` in `compute_instance_group` resource and datasource[m
+[32m+[m
+[32m+[m[32mENHANCEMENTS:[m
+[32m+[m[32m* ydb: add documentation for `yandex_ydb_table_changefeed` and `yandex_ydb_table`[m
+[32m+[m[32m* dns: added example in docs for dns zone import[m
+[32m+[m[32m* dns: added example in docs for dsn zone import[m
+[32m+[m
+[32m+[m[32m## 0.109.0 (February 27, 2024)[m
+[32m+[m[32mBUG FIXES:[m
+[32m+[m[32m* alb: fixed validation of listener types[m
+[32m+[m
+[32m+[m[32m## 0.108.1 (February 19, 2024)[m
+[32m+[m[32mBUG FIXES:[m
+[32m+[m[32m* clickhouse: fixed resetting kafka_topics timeout settings to zero when adding a new topic[m
+[32m+[m[32m* storage: fix lifecycle state upgrader[m
+[32m+[m[32m* mongodb: fixed mongocfg/mongos terraform configs behaviour with mongoinfra hosts[m
+[32m+[m
+[32m+[m[32mENHANCEMENTS:[m
+[32m+[m[32m* yandex_ydb_table: add auth interface parameters for static creds[m
+[32m+[m
+[32m+[m[32m## 0.108.0 (February 14, 2024)[m
+[32m+[m[32mFEATURES:[m
+[32m+[m[32m* redis: added `enable_sharding` feature, it works when cluster was not sharded and new value of sharded is true[m
+[32m+[m[32m* storage: support `tags` and `and` operator in bucket lifecycle configuration in `yandex_storage_bucket` resource[m
+[32m+[m[32m* kafka: added `subnet_ids` field for update method in `resource_yandex_mdb_kafka_cluster`[m
+[32m+[m[32m* **New Resource:** `yandex_mdb_mongodb_database`[m
+[32m+[m[32m* **New Resource:** `yandex_mdb_mongodb_user`[m
+[32m+[m[32m* **New Resource:** `yandex_organizationmanager_os_login_settings`[m[41m [m
+[32m+[m[32m* **New Resource:** `yandex_organizationmanager_user_ssh_key`[m[41m [m
+[32m+[m[32m* **New Data Source:** `yandex_mdb_mongodb_database`[m
+[32m+[m[32m* **New Data Source:** `yandex_mdb_mongodb_user`[m
+[32m+[m[32m* **New Data Source:** `yandex_organizationmanager_os_login_settings`[m
+[32m+[m[32m* **New Data Source:** `yandex_organizationmanager_user_ssh_key`[m
+[32m+[m
+[32m+[m[32mBUG FIXES:[m
+[32m+[m[32m* fix ydb_table type[m
+[32m+[m[32m* serverless: fix YDS trigger creation.[m
+[32m+[m[32m* lockbox: support `import`[m
+[32m+[m
+[32m+[m[32mWARNING:[m
+[32m+[m[32m* mongodb: `database` and `user` sections for `yandex_mdb_mongodb_cluster` are now deprecated[m
+[32m+[m
+[32m+[m[32m## 0.107.0 (January 31, 2024)[m
+[32m+[m[32mFEATURES:[m
+[32m+[m[32m* mongodb: added `enable_flow_control`, `compressors`, `prefix_compression`, `slow_op_sample_rate` parameters to mongodb config[m
+[32m+[m[32mENHANCEMENTS:[m
+[32m+[m[32m* added running of sweepers and tests for yandex-framework package.[m
+[32m+[m[32m* compute: change `disk_ids` attribute type from List to Set in `snapshot_schedule` resource.[m
+[32m+[m[32mBUG FIXES:[m
+[32m+[m[32m* serverless: fix integer overflow in function memory computation[m
+[32m+[m
+[32m+[m[32m## 0.106.0 (January 23, 2024)[m
+[32m+[m[32mFEATURES:[m
+[32m+[m[32m* compute: support `placement_strategy` for `yandex_compute_placement_group` resource and data source.[m
+[32m+[m[32m* compute: support `placement_group_partition` for `yandex_compute_instance` resource and data source.[m
+[32m+[m[32m* iot: support `log_options` in `yandex_iot_core_broker` resource and data source[m
+[32m+[m[32m* iot: support `log_options` in `yandex_iot_core_registry` resource and data source[m
+[32m+[m[32m* cdn: add `ip_address_acl.excepted_values` and `ip_address_acl.policy_type` parameters to resource options.[m
+[32m+[m
+[32m+[m[32m## 0.105.0 (January 10, 2024)[m
+[32m+[m[32mFEATURES:[m
+[32m+[m[32m* alb: support `security_profile_id` in `route_options` for `yandex_alb_virtual_host` resource and data source.[m
+[32m+[m[32m* serverless: support `log_options` in `yandex_serverless_container` resource and data source[m
+[32m+[m[32m* serverless: support `log_options` in `yandex_function` resource and data source[m
+[32m+[m[32m* serverless: support `log_options` in `yandex_api_gateway` resource and data source[m
+[32m+[m[32m* mongodb: do not change user's password if no state changes[m
+[32m+[m
+[32m+[m[32mBUG FIXES:[m
+[32m+[m[32m* mdb: changed `disk_size_limit` value type from bytes to gibibytes in `disk_size_autoscaling` attribute in `yandex_mdb_postgresql_cluster` resource.[m
+[32m+[m
+[32m+[m[32mENHANCEMENTS:[m
+[32m+[m[32m* added documentation for k8s cluster scheme attribute - `master_location`[m
+[32m+[m
+[32m+[m[32m## 0.104.0 (December 12, 2023)[m
+[32m+[m[32mFEATURES:[m
+[32m+[m[32m* serverless: support Container Registry, Yandex Data Streams and Mail triggers.[m
+[32m+[m[32m* serverless: support `storage_mounts` in `yandex_function` resource and data source[m
+[32m+[m[32m* serverless: support `storage_mounts` in `yandex_serverless_container` resource and data source[m
+[32m+[m[32m* cdn: add `secure_key` and `enable_ip_url_signing` parameters to resource options.[m
+[32m+[m[32m* greenplum: add PXF daemon settings to config[m
+[32m+[m[32m* compute: changes in instance's DNS records are now done without instance restart[m
+[32m+[m[32m* yandex_datatransfer_endpoint: added cleanup_policy into postgres_target and mysql_target[m
+[32m+[m[32m* yandex_datatransfer_endpoint: added service_database into mysql_target[m
+[32m+[m[32m* yandex_datatransfer_endpoint: added topic_names into kafka_source[m
+[32m+[m[32m* yandex_datatransfer_endpoint: added round_robin into clickhouse_target.sharding[m
+[32m+[m
+[32m+[m[32mBUG FIXES:[m
+[32m+[m[32m* provider: automatically pick up zone records after updating zone visibility[m
+[32m+[m
+[32m+[m[32m## 0.103.0 (November 28, 2023)[m
+[32m+[m[32mFEATURES:[m
+[32m+[m[32m* **New Data Source:** `yandex_mdb_opensearch_cluster`[m
+[32m+[m[32m* **New Resource:** `yandex_mdb_opensearch_cluster`[m
+[32m+[m[32m* yandex_ydb_database: added the ability to change networks[m
+[32m+[m[32m* serverless: `log_group` trigger is deprecated. Use `logging` trigger instead.[m
+[32m+[m[32m* mongodb: add create cluster timeout[m
+[32m+[m[32m* compute: add `name` attribute to `instance_template.boot_disk` in `yandex_compute_instance_group` resource and data source[m
+[32m+[m[32m* compute: add `name` attribute to `instance_template.secondary_disk` in `yandex_compute_instance_group` resource and data source[m
+[32m+[m
+[32m+[m[32mENHANCEMENTS:[m
+[32m+[m[32m* managed-kubernetes: support update of `master.master_locations` section for `yandex_kubernetes_cluster`[m
+[32m+[m
+[32m+[m[32mBUG FIXES:[m
+[32m+[m[32m* yandex_ydb_database: Add additional wait duration after database was created[m
+[32m+[m[32m* yandex_ydb_topic: Fix consumer type in tf scheme[m
+[32m+[m
+[32m+[m[32m## 0.102.0 (November 8, 2023)[m
+[32m+[m
+[32m+[m[32mFEATURES:[m
+[32m+[m[32m* provider: allow creating `public` dns zones along with `private` and `public-private` once[m
+[32m+[m[32m* provider: allow updating dns zone visibility (all transitions are allowed except `public-private -> public` one)[m
+[32m+[m
+[32m+[m[32mBUG FIXES:[m
+[32m+[m[32m* clickhouse: updating only the changed user settings[m
+[32m+[m[32m* alb: fix bug leading to panic when `log_options` block is empty[m
+[32m+[m[32m* storage: fix bug not allowing to remove grants and acl by removing `grant` and `acl` fields[m
+[32m+[m[32m* certificate-manager: `yandex_cm_certificate` resource now handles the case when the service does not provide challenges of the required type[m[41m [m
+[32m+[m
+[32m+[m[32m## 0.101.0 (October 31, 2023)[m
+[32m+[m
+[32m+[m[32mENHANCEMENTS:[m
+[32m+[m[32m* mdb: add `disk_size_autoscaling` attribute to `config` entity in `yandex_mdb_postgresql_cluster` resource and data source[m
+[32m+[m[32m* datasphere: add documentation for datasphere resources and data sources[m
+[32m+[m[32m* kafka: small tests refactor, change kafka version to 3.5 in acc-tests.[m
+[32m+[m
+[32m+[m[32mFEATURES:[m
+[32m+[m[32m* compute: added support for `instance_tags_pool` in `yandex_compute_instance_group`[m
+[32m+[m[32m* compute: added support for `ignore_health_checks` in `yandex_compute_instance_group`[m
+[32m+[m[32m* managed-kubernetes: add `master_location`, `etcd_cluster_size` in `yandex_kubernetes_cluster` resource and data source[m
+[32m+[m[32m* kafka: support Kafka 3.3,3.4,3.5 in `yandex_mdb_kafka_cluster`[m
+[32m+[m[32m* postgresql: add postgresql 16 support[m
+[32m+[m
+[32m+[m[32m* **New Resource:** `yandex_loadtesting_agent`[m
+[32m+[m
+[32m+[m[32mBUG FIXES:[m
+[32m+[m[32m* kafka: fix bug with update of field `schema_registry` in `yandex_mdb_kafka_cluster` resource[m
+[32m+[m[32m* compute: fix `filesystem` in `compute_instance_group` resource[m
+[32m+[m[32m* greenplum: add Cloud Storage support[m
+[32m+[m[32m* postgresql: do not recreate cluster on network change[m
+[32m+[m[32m* kafka: fix bug with import of resource `yandex_mdb_kafka_connector`[m
+[32m+[m[32m* mongodb: fix update `feature_compatibility_version` in `yandex_mdb_mongodb_cluster` resource[m
+[32m+[m
+[32m+[m[32mWARNING:[m
+[32m+[m[32m* managed-kafka: 'unmanaged_topics' cluster flag are now deprecated[m
+[32m+[m
+[32m+[m[32mENHANCEMENTS:[m
+[32m+[m[32m* managed-kubernetes: supprort update of `allocation_policy.locations` section for `yandex_kubernetes_node_group`[m
+[32m+[m
+[32m+[m[32m## 0.100.0 (October 11, 2023)[m
+[32m+[m
+[32m+[m[32mFEATURES:[m
+[32m+[m
+[32m+[m[32m* clickhouse: added `remote_filesystem_read_method`, `max_read_buffer_size`, `insert_keeper_max_retries`, `max_temporary_data_on_disk_size_for_user`, `max_temporary_data_on_disk_size_for_query`, `max_parser_depth`, `memory_overcommit_ratio_denominator`, `memory_overcommit_ratio_denominator_for_user`, `memory_usage_overcommit_max_wait_microseconds` for user settings, `geobase_enabled`, `background_merges_mutations_concurrency_ratio` for server configuration, `max_avg_part_size_for_too_many_parts`, `min_age_to_force_merge_seconds`, `min_age_to_force_merge_on_partition_only`, `merge_selecting_sleep_ms` for merge tree configuration, `enable_ssl_certificate_verification`, `max_poll_interval_ms`, `session_timeout_ms` for kafka_topic configuration, `level` for compression configuration, `prefer_not_to_merge` for cloud storage configratuion[m
+[32m+[m[32m* clickhouse: fix update merge_tree settings[m[41m [m
+[32m+[m[32m* hadoop: support `initialization_action` section[m
+[32m+[m[32m* serverless: add `async_invocation` attribute in `yandex_function` resources and data sources[m
+[32m+[m[32m* greenplum: add Greenplum 6.25 support[m
+[32m+[m[32m* compute: support `filesystem` in `compute_instance_group` resource and data source[m
+[32m+[m[32m* **New Resource:** `yandex_datasphere_community`[m
+[32m+[m[32m* **New Resource:** `yandex_datasphere_project`[m
+[32m+[m[32m* **New Resource:** `yandex_datasphere_community_iam_binding`[m
+[32m+[m[32m* **New Resource:** `yandex_datasphere_project_iam_binding`[m
+[32m+[m
+[32m+[m[32mBUG FIXES:[m
+[32m+[m[32m* dataproc: fix autoscaling subcluster update[m
+[32m+[m[32m* yandex_ydb_table: add trim slashes in table path[m
+[32m+[m
+[32m+[m[32mENHANCEMENTS:[m
+[32m+[m[32m* migration: switched tests imports for helpers modules from SDKv2 to the testing module. [Following](https://developer.hashicorp.com/terraform/plugin/testing/migrating#migration-steps)[m
+[32m+[m
+[32m+[m[32m## 0.99.1 (September 25, 2023)[m
+[32m+[m
+[32m+[m[32mBUG FIXES:[m
+[32m+[m
+[32m+[m[32m* kafka: fix for `allow_hosts` attribute processing[m
+[32m+[m
+[32m+[m[32m## 0.99.0 (September 22, 2023)[m
+[32m+[m
+[32m+[m[32mFEATURES:[m
+[32m+[m
+[32m+[m[32m* clickhouse: added `input_format_import_nested_json`, `input_format_parallel_parsing`, `max_read_buffer_size`, `max_final_threads`, `local_filesystem_read_method` for user settings, `input_format_import_nested_json` for server configuration, `merge_with_ttl_timeout`, `merge_with_recompression_ttl_timeout`, `max_parts_in_total`, `max_number_of_merges_with_ttl_in_pool`, `cleanup_delay_period` for merge tree configuration[m
+[32m+[m[32m* clickhouse: changing `folder_id` attribute in `yandex_mdb_clickhouse_cluster` moves ClickHouse cluster to new folder[m
+[32m+[m[32m* serverless: added `variables` and `canary` attribute to `api_gateway` resource and data source[m
+[32m+[m[32m* mongodb: support `backup_retain_period_days` in `yandex_mdb_mongodb_cluster`[m
+[32m+[m[32m* mongodb: changing `folder_id` attribute in `yandex_mdb_mongodb_cluster` moves MongoDB cluster to new folder[m
+[32m+[m[32m* redis: changing `folder_id` attribute in `yandex_mdb_redis_cluster` moves Redis cluster to new folder[m
+[32m+[m[32m* kafka: changing `folder_id` attribute in `yandex_mdb_kafka_cluster` moves Kafka cluster to new folder[m
+[32m+[m[32m* kafka: add `allow_hosts` attribute for kafka user permission in `yandex_mdb_kafka_user` and `yandex_mdb_kafka_cluster` resources and data sources[m
+[32m+[m
+[32m+[m[32mBUG FIXES:[m
+[32m+[m
+[32m+[m[32m* docs: method of resetting `placement_policy` field in `compute_instance` resource[m
+[32m+[m[32m* backup: added `yandex_backup_policy` resource[m
+[32m+[m[32m* clickhouse: fix cluster version upgrade[m
+[32m+[m[32m* clickhouse: fix reset secrets to default for `kafka_topics` on cluster update[m
+[32m+[m
+[32m+[m[32mENHANCEMENTS:[m
+[32m+[m[32m* getting lockbox data source via `name` and `folder_id`[m
+[32m+[m
+[32m+[m[32m## 0.98.0 (September 11, 2023)[m
+[32m+[m
+[32m+[m[32mFEATURES:[m
+[32m+[m
+[32m+[m[32m* mongodb: support `performance_diagnostics` in `yandex_mdb_mongodb_cluster`[m
+[32m+[m[32m* serverless: support `stream_names` attribute in logging triggers[m
+[32m+[m[32m* serverless: support batching in `IoT` and `S3` triggers[m
+[32m+[m[32m* k8s: added `gpu_environment` property to `gpu_settings` attribute of `node_group` resource and data source[m
+[32m+[m[32m* clickhouse: fix reset secrets to default for `kafka_topics` on cluster update[m
+[32m+[m
+[32m+[m[32mBUG FIXES:[m
+[32m+[m
+[32m+[m[32m* fix `Provider produced inconsistent final plan` error with `resource_yandex_dns_recordset`[m
+[32m+[m
+[32m+[m[32m## 0.97.0 (August 16, 2023)[m
+[32m+[m
+[32m+[m[32mFEATURES:[m
+[32m+[m
+[32m+[m[32m* k8s: added `gpu_settings` attribute with `gpu_cluster_id` to `node_group` resource and data source[m
+[32m+[m
+[32m+[m[32mENHANCEMENTS:[m
+[32m+[m
+[32m+[m[32m* combined provider via muxing (simultaneous support of `terraform-plugin-sdk/v2` and `terraform-plugin-framework`).[m
+[32m+[m[32m* migrate `yandex_billing_cloud_binding` to `terraform-plugin-framework` provider[m
+[32m+[m
+[32m+[m[32m## 0.96.1 (July 31, 2023)[m
+[32m+[m[32mBUG FIXES:[m
+[32m+[m[32m* compute: revoke support updating host_affinity_rules in the `yandex_compute_instance` resource due to breaking changes in tf state.[m
+[32m+[m
+[32m+[m[32m## 0.96.0 (July 31, 2023)[m
+[32m+[m[32mFEATURES:[m
+[32m+[m[32m* added `shared_credentials_file` and `profile` provider properties[m
+[32m+[m[32m* storage: support configuration of `storage_access_key`/`storage_secret_key` keys from shared credentials file[m
+[32m+[m[32m* redis: support `maxmemory_percent` in `yandex_mdb_redis_cluster`[m
+[32m+[m[32m* compute: support updating host_affinity_rules in the `yandex_compute_instance` resource.[m
+[32m+[m[32m* storage: added `source_hash` property to `storage_object` resource[m
+[32m+[m
+[32m+[m[32mBUG FIXES:[m
+[32m+[m[32m* compute: fixed problem with changing health check type for `yandex_compute_instance_group`[m
+[32m+[m[32m* certificate-manager: in `yandex_cm_certificate` resource, `domains` is not `Computed`, to avoid unwanted updates[m
+[32m+[m
+[32m+[m[32mENHANCEMENTS:[m
+[32m+[m[32m* provider: the default development, testing and building of the provider is now done with Go 1.20[m
+[32m+[m
+[32m+[m[32m## 0.95.0 (July 13, 2023)[m
+[32m+[m[32mFEATURES:[m
+[32m+[m[32m* storage: allow `transition`/`noncurrent_version_transition` to `ICE` storage class in bucket lifecycle config.[m
+[32m+[m[32m* datatransfer: added `ydb_source` and `ydb_target` endpoints[m
+[32m+[m
+[32m+[m[32mBUG FIXES:[m
+[32m+[m[32m* certificate-manager: fixed problem with read `deletion_protection` to `data.yandex_cm_certificate`[m
+[32m+[m[32m* `terraform-provider-ydb` add ttl support for integral types of columns[m
+[32m+[m
+[32m+[m[32m## 0.94.0 (July 4, 2023)[m
+[32m+[m[32mFEATURES:[m
+[32m+[m[32m* redis: update requests to grpcapi with unified config[m
+[32m+[m[32m* provider: upgrade go-genproto to the latest version. This is needed for migrate redis to unified config.[m
+[32m+[m[32m* **New Resource:** `yandex_kms_asymmetric_encryption_key`[m
+[32m+[m[32m* **New Resource:** `yandex_kms_asymmetric_signature_key`[m
+[32m+[m[32m* **New Resource:** `yandex_kms_asymmetric_encryption_key_iam_binding`[m
+[32m+[m[32m* **New Resource:** `yandex_kms_asymmetric_signature_key_iam_binding`[m
+[32m+[m
+[32m+[m[32mBUG FIXES:[m
+[32m+[m[32m* vpc: security group rule import fixed[m
+[32m+[m[32m* datatransfer: added `serializer` field for `kafka_target` endpoints[m
+[32m+[m[32m* docs: updated description for `yandex_compute_snapshot_schedule`[m
+[32m+[m[32m* lockbox: better examples for `yandex_lockbox_secret_version` data source[m
+[32m+[m
+[32m+[m[32mENHANCEMENTS:[m
+[32m+[m[32m* use ListUserAccounts filter parameter in `yandex_organizationmanager_saml_federation_user_account` data source instead of loop.[m
+[32m+[m[32m* fixed `yandex_organizationmanager_saml_federation_user_account` data source acceptance tests.[m
+[32m+[m[32m* `*_iam_member`, `*_iam_binding`, `*_iam_policy` resources are now context-aware[m
+[32m+[m[32m* Error messages and handling updated for `*_iam_member`, `*_iam_binding`, `*_iam_policy` resources[m
+[32m+[m[32m* `*_iam_member` resources now use update-access-bindings method instead of set-access-bindings[m
+[32m+[m
+[32m+[m[32m## 0.93.0 (June 14, 2023)[m
+[32m+[m[32mFEATURES:[m
+[32m+[m[32m* provider: the default development, testing and building of the provider is now done with Go 1.18[m
+[32m+[m[32m* clickhouse: minor refactoring of clickhouse tests[m
+[32m+[m[32m* clickhouse: add check Clickhouse config[m
+[32m+[m
+[32m+[m[32mBUG FIXES:[m
+[32m+[m[32m* organizationmanager: data source `yandex_organizationmanager_saml_federation_user_account` account creation behaviour fixed.[m
+[32m+[m
+[32m+[m
+[32m+[m[32m## 0.92.0 (May 31, 2023)[m
+[32m+[m[32mFEATURES:[m
+[32m+[m[32m* mongodb: update mongodb version in tests from deprecated `4.2` to actual `6.0`[m
+[32m+[m[32m* organizationmanager: saml user organization membership management via dedicated resource `yandex_organizationmanager_saml_federation_user_account` is implemented[m
+[32m+[m[32m* dataproc: update dataproc tests[m
+[32m+[m[32m* kms: add `deletion_protection` attribute  in `yandex_kms_symmetric_key` resource[m
+[32m+[m[32m* **New Data Source:** `yandex_kms_symmetric_key`[m
+[32m+[m[32m* storage: added bucket and object `tagging`[m
+[32m+[m[32m* k8s: add `container_network` attribute with `pod_mtu` to `node_group` resource and data source[m
+[32m+[m[32m* k8s: add `audit_enabled` field to `master_logging` attribute in `cluster` resource and data source[m
+[32m+[m[32m* clickhouse: minor refactoring of clickhouse tests[m
+[32m+[m[32m* **New Resource** `yandex_lockbox_secret_iam_binding`[m
+[32m+[m[32m* All supported subjects specified in docs for `*_iam_member`, `*_iam_binding` and other iam access policy resources[m[41m [m
+[32m+[m[32m* cdn: added support to set custom headers in requests to origin in `static_request_headers`[m
+[32m+[m
+[32m+[m[32mBUG FIXES:[m
+[32m+[m[32m* organizationmanager: data source `yandex_organizationmanager_saml_federation_user_account` account creation behaviour deprecation notice added[m
+[32m+[m[32m* clickhouse: fix actual ClickHouse versions in tests[m
+[32m+[m[32m* yandex_ydb_table: add option for disable auto partitioning by size[m
+[32m+[m[32m* compute_instance: fix static ip address unbinding[m
+[32m+[m[32m* cdn: fix documentation[m
+[32m+[m
+[32m+[m[32m## 0.91.0 (May 18, 2023)[m
+[32m+[m[32mFEATURES:[m
+[32m+[m[32m* mdb: Kafka user management via dedicated resource `yandex_mdb_kafka_user` is implemented[m
+[32m+[m[32m* clickhouse: minor refactoring of clickhouse tests[m
+[32m+[m
+[32m+[m[32mBUG FIXES:[m
+[32m+[m[32m* mongodb: fix migrate from  `resources` to `resources_*` without changes[m
+[32m+[m[32m* logging: fix refresh failure if logging group has been deleted externally[m
+[32m+[m[32m* clickhouse: fix bug with count zookeepers[m
+[32m+[m[32m* kafka: fix bug in terraform acc tests, data source kafka cluster test.[m
+[32m+[m[32m* redis:   fix fail on create when maintance_window equals ANYTIME[m
+[32m+[m
+[32m+[m[32m## 0.90.0 (May 4, 2023)[m
+[32m+[m[32mFEATURES:[m
+[32m+[m[32m* redis: support `announce_hostnames` in `yandex_mdb_redis_cluster`[m
+[32m+[m[32m* datatransfer: added `kafka_source` and `kafka_target` endpoints[m
+[32m+[m[32m* mongodb: add the ability to enable sharding in created clusters[m
+[32m+[m[32m* mongodb: support for adding and deleting shards in a sharded mongodb[m
+[32m+[m[32m* serverless: support `payload` for timer triggers[m
+[32m+[m
+[32m+[m[32mBUG FIXES:[m
+[32m+[m[32m* clickhouse: fix bug with resource's configuration[m
+[32m+[m[32m* clickhouse: fix bug with setting background_pool_size in config[m
+[32m+[m[32m* mongodb: fix `yandex_mdb_mongodb_cluster` restore test[m
+[32m+[m[32m* docs: updated description for `yandex_compute_snapshot_schedule`[m
+[32m+[m[32m* certificate-manager: fix import for `yandex_cm_certificate`[m
+[32m+[m[32m* certificate-manager: add tests for self-managed `yandex_cm_certificate`[m
+[32m+[m[32m* certificate-manager: fix documentation[m
+[32m+[m[32m* **New Resource** `yandex_ydb_table`[m
+[32m+[m[32m* yandex-message-queue: fixed queue creation after manual deletion[m
+[32m+[m
+[32m+[m[32m## 0.89.0 (April 6, 2023)[m
+[32m+[m[32mFEATURES:[m
+[32m+[m[32m* mongodb: `resources` section for `yandex_mdb_mongodb_cluster` is now deprecated[m
+[32m+[m[32m* mongodb: add new sections `resources_mongod`, `resources_mongos`, `resources_mongocfg`, `resources_mongoinfra` for `yandex_mdb_mongodb_cluster`[m
+[32m+[m[32m* mongodb: add support `MONGOINFRA` host type[m
+[32m+[m[32m* mongodb: allow changing settings for `MONGOS` and `MONGOCFG` host types[m
+[32m+[m[32m* mongodb: support `6.0` enterprise and community versions in `yandex_mdb_mongodb_cluster`[m
+[32m+[m[32m* greenplum: add new 6.22 Greenplum version and remove old 6.17 Greenplum version[m
+[32m+[m[32m* postgresql: add `deletion_protection` attribute to `yandex_mdb_postgresql_user` and `yandex_mdb_postgresql_database` resources[m
+[32m+[m
+[32m+[m[32mBUG FIXES:[m
+[32m+[m[32m* datatransfer: fixed the setting of `source_id` and `target_id` on the transfer importing[m[41m [m
+[32m+[m[32m* yandex message queue: fixed invalid VisibilityTimeout in queue settings when `visibility_timeout_seconds` attribute was set to `0`[m
+[32m+[m
+[32m+[m[32m## 0.88.0 (March 23, 2023)[m
+[32m+[m[32mFEATURES:[m
+[32m+[m[32m* **New Resource** `yandex_monitoring_dashboard`[m
+[32m+[m[32m* **New Data Source** `yandex_monitoring_dashboard`[m
+[32m+[m[32m* postgresql: fix host recreation when assigning public ip[m
+[32m+[m[32m* postgresql: do not change user's password if no state changes[m
+[32m+[m[32m* logging: support data_stream attribute[m
+[32m+[m[32m* mysql: fix host recreation when assigning public ip[m
+[32m+[m[32m* postgresql: add `database` and `user` attributes to `yandex_mdb_postgresql_cluster` data source[m
+[32m+[m[32m* **New Resource** `yandex_compute_gpu_cluster`[m
+[32m+[m[32m* **New Data Source** `yandex_compute_gpu_cluster`[m
+[32m+[m[32m* compute: add `gpu_cluster_id` attribute in `yandex_compute_instance` resource and data source[m
+[32m+[m[32m* postgresql: add `pool_mode` attribute to `settings` in `yandex_mdb_postgresql_user`[m
+[32m+[m
+[32m+[m[32m## 0.87.0 (March 14, 2023)[m
+[32m+[m[32mBUG FIXES:[m
+[32m+[m[32m* postgresql: fix owner permissions drop in `yandex_mdb_postgresql_user`[m
+[32m+[m
+[32m+[m[32mFEATURES:[m
+[32m+[m[32m* **New Resource** `yandex_billing_cloud_binding`[m
+[32m+[m[32m* **New Data Source** `yandex_billing_cloud_binding`[m
+[32m+[m[32m* ydb: add new parameters for serverless database[m
+[32m+[m
+[32m+[m[32m## 0.86.0 (March 7, 2023)[m
+[32m+[m[32mBUG FIXES:[m
+[32m+[m[32m* provider config: make `storage_secret_key` and `token` attributes sensitive[m
+[32m+[m[32m* serverless: fix documentation of required attributes for `yandex_function` resource[m
+[32m+[m[32m* postgresql: fix adding `shared_preload_libraries` to cluster[m
+[32m+[m[32m* clickhouse: fix bug with empty user settings.[m
+[32m+[m[32m* compute: fix updating `snapshot_schedule` disks[m
+[32m+[m[32m* storage: minor logging fixes[m
+[32m+[m
+[32m+[m[32mFEATURES:[m
+[32m+[m[32m* clickhouse: add new parameters for user settings, server config.[m
+[32m+[m[32m* clickhouse: add feature to configure resources for shards.[m
+[32m+[m[32m* serverless: add `container` support in `yandex_function_trigger` resource and data source[m
+[32m+[m[32m* vpc: add `deletion_protection` attribute in `yandex_vpc_address` resource and data source[m
+[32m+[m[32m* vpc: add `deletion_protection` attribute in `yandex_lb_network_load_balancer` resource and data source[m
+[32m+[m[32m* vpc: Use the default region if the `region_id` attribute is omitted in `yandex_lb_network_load_balanacer` and `yandex_lb_target_group`[m
+[32m+[m[32m* alb: add `rewrite_request_id` support in `HTTPHandler`[m
+[32m+[m[32m* postgresql: add new parameters for user settings.[m
+[32m+[m
+[32m+[m[32m## 0.85.0 (January 31, 2023)[m
+[32m+[m[32mFEATURES:[m
+[32m+[m[32m* storage: add `object_lock_configuration` attribute in `bucket` resource[m
+[32m+[m[32m* storage: add `object_lock_legal_hold_status`, `object_lock_mode` and `object_lock_retain_until_date` attributes in `object` resource[m
+[32m+[m[32m* storage: add information about `storage_endpoint` in documents[m
+[32m+[m[32m* storage: add `config_read` property to `anonymous_access_flags` structure.[m
+[32m+[m[32m* **New Resource:** `yandex_ydb_topic`[m
+[32m+[m
+[32m+[m[32mBUG FIXES:[m
+[32m+[m[32m* storage: import bucket state now does not requires reapply because it's properly syncs acl and grants.[m
+[32m+[m[32m* mongodb: add `restore` entity in `yandex_mdb_mongodb_cluster` resource[m
+[32m+[m[32m* k8s: add `master_logging` attribute to `cluster` resource and data source[m
+[32m+[m[32m* **New Data Source:** `yandex_container_registry_ip_permission`[m
+[32m+[m[32m* **New Resource:** `yandex_container_registry_ip_permission`[m
+[32m+[m[32m* clickhouse: add possibility to update `version` and `resources` in single apply[m
+[32m+[m[32m* alb: add `regex` support in `StringMatch`[m
+[32m+[m[32m* clickhouse: added the feature to set maintenance_window when creating a cluster.[m
+[32m+[m[32m* clickhouse: support cloud_storage with advanced settings[m
+[32m+[m[32m* postgresql: add possibility to rename `yandex_mdb_postgresql_database`[m
+[32m+[m[32m* api_gateway: add `custom_domains` attribute to `api_gateway` resource and data source[m
+[32m+[m[32m* serverless: add `connectivity` attribute to `api_gateway` resource and data source[m
+[32m+[m[32m* serverless: add `connectivity` attribute to `yandex_functions` resource and data source[m
+[32m+[m[32m* serverless: add `connectivity` attribute to `yandex_serverless_container` resource and data source[m
+[32m+[m[32m* clickhouse: add feature to set weight for shards.[m
+[32m+[m
+[32m+[m[32m## 0.84.0 (December 16, 2022)[m
+[32m+[m[32mBUG FIXES:[m
+[32m+[m[32m* mysql: fix bug leading to cluster recreation when changing folder_id[m
+[32m+[m[32m* mdb: fix bug when description cannot be set to null in `yandex_mdb_postgresql_cluster` and `yandex_mdb_mongodb_cluster`[m
+[32m+[m[32m* clickhouse: fix bug leading to failed updating cluster when set cloud_storage(enabled: false)[m
+[32m+[m[32m* compute: fix validation of local_disk in yandex_compute_instance resource[m
+[32m+[m
+[32m+[m[32mFEATURES:[m
+[32m+[m[32m* compute: support `metadata_options` in `yandex_compute_instance`[m
+[32m+[m[32m* **New Data Source:** `yandex_compute_filesystem`[m
+[32m+[m[32m* **New Resource:** `yandex_compute_filesystem`[m
+[32m+[m[32m* compute: support `yandex_compute_filesystem` in `yandex_compute_instance`[m
+[32m+[m
+[32m+[m[32m## 0.83.0 (December 1, 2022)[m
+[32m+[m[32mBUG FIXES:[m
+[32m+[m[32m* compute: fix bug leading to failed instance update when changing subnet_id of a network_interface[m
+[32m+[m[32m* clickhouse: fix bug leading to failed creating cluster when set maintenance_window[m
+[32m+[m
+[32m+[m[32mFEATURES[m
+[32m+[m[32m* alb: add `log_options` attribute in `yandex_alb_load_balancer` resource and data source.[m
+[32m+[m
+[32m+[m[32mFEATURES:[m
+[32m+[m[32m* **New Data Source:** `yandex_cm_certificate`[m
+[32m+[m[32m* **New Data Source:** `yandex_cm_certificate_content`[m
+[32m+[m[32m* **New Resource:** `yandex_cm_certificate`[m
+[32m+[m
+[32m+[m[32m## 0.82.0 (November 11, 2022)[m
+[32m+[m[32mBUG FIXES:[m
+[32m+[m[32m* lockbox: display error cause, when creating resource `yandex_lockbox_secret_version` fails[m
+[32m+[m[32m* greenplum: add default values for pooler_config. Fix bug with greenplum cluster creation.[m
+[32m+[m[32m* postgresql: fix bug leading to cluster recreation when dropping users or databases in `yandex_mdb_postgresql_cluster` resource[m
+[32m+[m[32m* postgresql: fix bug leading to panic when creating user with grants = [""][m
+[32m+[m[32m* serverless: check retry attributes when creating message queue trigger[m
+[32m+[m
+[32m+[m[32mFEATURES:[m
+[32m+[m[32m* postgresql: add postgresql 15 support[m
+[32m+[m[32m* datatransfer: add `on_create_activate_mode` for incremental transfers[m
+[32m+[m[32m* datatransfer: ignore deactivation error on destroy[m
+[32m+[m[32m* **New Data Source:** `yandex_compute_snapshot_schedule`[m
+[32m+[m[32m* **New Resource:** `yandex_compute_snapshot_schedule`[m
+[32m+[m
+[32m+[m[32mENHANCEMENTS:[m
+[32m+[m[32m* add `sasl_enabled_mechanisms` attribute in `yandex_mdb_kafka_cluster` resource and data source[m
+[32m+[m
+[32m+[m[32m## 0.81.0 (October 20, 2022)[m
+[32m+[m[32mBUG FIXES:[m
+[32m+[m[32m* compute: fix size validation in `resource_yandex_compute_disk`[m
+[32m+[m[32m* vpc: fix region_id validation in `resource_yandex_lb_network_load_balanacer` and `resource_yandex_lb_target_group`[m
+[32m+[m[32m* postgresql: fix `host_master_name` wrong behaviour in `yandex_mdb_postgresql_cluster` again[m
+[32m+[m[32m* alb: fix `value` wrong behaviour in `yandex_alb_http_router` and `yandex_alb_virtual_host`[m
+[32m+[m[32m* alb: fix default `path` value in `yandex_alb_backend_group`[m
+[32m+[m[32m* greenplum: add expanding greenplum cluster in a case of changing segments host numbers, details in `resource_yandex_mdb_greenplum_cluster`[m
+[32m+[m
+[32m+[m[32mENHANCEMENTS:[m
+[32m+[m[32m* provider: Upgrade go-sdk and go-genproto to the latest version. This is needed for ALB RBAC feature.[m[41m [m
+[32m+[m[32m* add `message_max_bytes`, `replica_fetch_max_bytes`, `ssl_cipher_suites`, `offsets_retention_minutes` attributes in `yandex_mdb_kafka_cluster` resource and data source[m
+[32m+[m[32m* clickhouse: use version 22.8 for tests[m
+[32m+[m
+[32m+[m[32mFEATURES:[m
+[32m+[m[32m* mdb: add `backup_retain_period_days` attribute to `config` entity in `yandex_mdb_mysql_cluster` resource and data source[m
+[32m+[m[32m* alb: support `route_options` attribute in `yandex_alb_http_router` and `yandex_alb_virtual_host` resource and data source[m
+[32m+[m[32m* **New Data Source:** `yandex_lockbox_secret`[m
+[32m+[m[32m* **New Data Source:** `yandex_lockbox_secret_version`[m
+[32m+[m[32m* **New Resource:** `yandex_lockbox_secret`[m
+[32m+[m[32m* **New Resource:** `yandex_lockbox_secret_version`[m
+[32m+[m[32m* serverless: add `secrets` attribute in `yandex_function` resource and data source[m
+[32m+[m[32m* serverless: add `secrets` attribute in `yandex_serverless_container` resource and data source[m
+[32m+[m[32m* kafka: support S3-Sink Kafka connector in `yandex_mdb_kafka_connector` resource[m
+[32m+[m
+[32m+[m[32m## 0.80.0 (September 22, 2022)[m
+[32m+[m[32mBUG FIXES:[m
+[32m+[m[32m* postgresql: fix `host_master_name` wrong behaviour in in `yandex_mdb_postgresql_cluster`[m
+[32m+[m[32m* postgresql: fix `yandex_mdb_postgresql_database` resource wrong behaviour in 0.78.1[m
+[32m+[m
+[32m+[m[32mFEATURES:[m
+[32m+[m[32m* **New Resource:** `yandex_organizationmanager_group_iam_member`[m
+[32m+[m
+[32m+[m[32m## 0.79.0 (September 20
